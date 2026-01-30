@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arg Mercado - Catálogo de Grifería</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="./dist/output.css">
+    <link rel="stylesheet" href="./src/css/catalog.css">
+    <meta name="description" content="Catálogo exclusivo de grifería de alta calidad. Arg Mercado.">
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body class="bg-[#fcfbf9] text-slate-800 flex flex-col min-h-screen selection:bg-slate-200">
+
+    <header class="bg-[#fcfbf9] border-b border-stone-200 sticky top-0 z-[60] h-[72px] md:h-auto">
+        <div class="container mx-auto px-4 py-5 md:px-8 h-full flex items-center justify-between relative overflow-hidden">
+            <!-- Main Header Content -->
+            <div id="headerMain" class="flex items-center justify-between w-full h-full transition-all duration-300 opacity-100 translate-y-0">
+                <div class="flex items-center gap-6">
+                    <!-- Archival Logo -->
+                    <div class="flex items-center">
+                        <span class="relative flex items-center justify-center w-6 h-6 mr-3">
+                            <span class="absolute inset-0 transform rotate-45 border border-slate-900 overflow-hidden">
+                                <div class="absolute inset-0 flex flex-col -rotate-45 scale-[1.5]">
+                                    <div class="h-1/3 bg-[#74ACDF]"></div>
+                                    <div class="h-1/3 bg-white flex items-center justify-center"><div class="w-0.5 h-0.5 bg-yellow-400 rounded-full text-[2px]"></div></div>
+                                    <div class="h-1/3 bg-[#74ACDF]"></div>
+                                </div>
+                            </span>
+                        </span>
+                        <h1 class="text-sm font-bold tracking-[0.4em] text-slate-900 uppercase">Arg Mercado</h1>
+                    </div>
+                    <div class="h-4 w-[1px] bg-stone-300 hidden md:block"></div>
+                    <span class="text-[11px] uppercase font-bold tracking-widest text-slate-500 hidden md:block">Catálogo de Grifería Disponible • Edición 2026</span>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <!-- Mobile Search Trigger -->
+                    <button id="mobileSearchOpen" class="lg:hidden p-2 text-slate-500 hover:text-slate-900 transition-soft" aria-label="Abrir búsqueda">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+
+                    <nav class="hidden lg:flex gap-12 text-[10px] uppercase font-bold tracking-[0.2em] text-slate-500">
+                        <a href="#catalogo" class="hover:text-slate-900 transition-soft">Índice General</a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Inline Mobile Search Content -->
+            <div id="headerSearch" class="absolute inset-x-4 h-full flex items-center gap-4 bg-[#fcfbf9] transition-all duration-300 opacity-0 pointer-events-none translate-y-4 lg:hidden">
+                <span class="material-symbols-outlined text-slate-400">search</span>
+                <input type="text" id="mobileSearchInput" class="flex-grow bg-transparent border-none focus:ring-0 text-lg font-serif italic text-slate-950 p-0" placeholder="Buscar grifería...">
+                <button id="mobileSearchClose" class="p-2 text-slate-500" aria-label="Cerrar búsqueda">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Catalog Cover View (Replacing Hero) -->
+    <div class="bg-[#fcfbf9] border-b border-stone-200 py-24">
+        <div class="container mx-auto px-8 max-w-5xl">
+            <div class="text-center md:text-left">
+                <div class="mb-12">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.5em] text-slate-500 block mb-6 px-2 border-l-2 border-slate-300 ml-1 inline-block">Catálogo Oficial</span>
+                    <h2 class="text-7xl md:text-9xl font-serif text-slate-950 mb-8 leading-[0.8] tracking-tighter">Grifería <br>Disponible</h2>
+                    <p class="text-xl md:text-2xl font-serif italic text-slate-600 max-w-2xl leading-relaxed">
+                        Selección completa de piezas de grifería disponibles para el equipamiento sanitario de alta gama.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-12 text-xs font-mono tracking-tighter text-slate-500 justify-center md:justify-start">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-sm opacity-70 text-slate-900">location_on</span>
+                        <div class="flex flex-col gap-1">
+                            <span class="font-bold text-slate-800 uppercase tracking-widest text-[10px]">Localización</span>
+                            <span class="font-semibold text-slate-600">La Plata / Argentina</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Search Bar: Hidden on mobile (now in Nav) -->
+    <div id="catalogo" class="bg-white border-b border-stone-200 hidden md:block md:relative z-50">
+        <div class="container mx-auto px-4 md:px-8 flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-stone-100">
+            <div class="flex-grow py-8 md:pr-12 flex items-center gap-6">
+                <span class="material-symbols-outlined text-stone-300 text-3xl">search</span>
+                <div class="flex-grow">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.3em] text-slate-500 block mb-2">Buscador de Referencias</span>
+                    <input type="text" id="searchInput" class="block w-full text-2xl font-serif italic border-none focus:ring-0 placeholder-stone-300 p-0 bg-transparent text-slate-950" placeholder="Ingrese nombre o modelo del producto...">
+                </div>
+            </div>
+            <div class="py-4 md:py-8 md:px-12 w-full md:w-64 flex flex-row md:flex-col items-center md:items-start justify-between md:justify-center gap-4">
+                <span class="text-[9px] md:text-[11px] font-bold uppercase tracking-[0.3em] text-slate-500 block">Total Archivo</span>
+                <span id="productCount" class="text-sm md:text-2xl font-mono text-slate-950 font-bold">Calculando...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content: Archival Grid -->
+    <main class="container mx-auto px-8 py-20 flex-grow">
+        <div id="grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
+            <!-- Loading Skeletons with different ratio -->
+            <div class="border border-stone-100 p-10 animate-pulse">
+                <div class="aspect-square bg-stone-100 mb-8"></div>
+                <div class="h-3 bg-stone-100 rounded w-1/4 mb-4"></div>
+                <div class="h-6 bg-stone-100 rounded w-3/4 mb-6"></div>
+                <div class="h-10 bg-stone-100 w-full mt-4"></div>
+            </div>
+        </div>
+        
+        <div id="noResults" class="hidden text-center py-20">
+            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h3 class="mt-2 text-sm font-medium text-gray-900">No se encontraron productos</h3>
+            <p class="mt-1 text-sm text-gray-500">Prueba con otra búsqueda.</p>
+        </div>
+    </main>
+
+    <!-- Floating Action: Back to Top -->
+    <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-slate-900 text-white rounded-full shadow-lg flex items-center justify-center translate-y-24 opacity-0 transition-soft z-50 hover:bg-black active:scale-95">
+        <span class="material-symbols-outlined text-2xl">arrow_upward</span>
+    </button>
+
+    <footer class="bg-slate-900 text-slate-400 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+                <!-- Col 1: Brand -->
+                <div class="space-y-6">
+                    <div class="flex items-center">
+                        <span class="relative flex items-center justify-center w-5 h-5 mr-3">
+                            <span class="absolute inset-0 transform rotate-45 border border-white overflow-hidden">
+                                <div class="absolute inset-0 flex flex-col -rotate-45 scale-[1.5]">
+                                    <div class="h-1/3 bg-[#74ACDF]"></div>
+                                    <div class="h-1/3 bg-white flex items-center justify-center"><div class="w-0.5 h-0.5 bg-yellow-400 rounded-full"></div></div>
+                                    <div class="h-1/3 bg-[#74ACDF]"></div>
+                                </div>
+                            </span>
+                        </span>
+                        <h4 class="text-white text-base font-bold tracking-[0.2em] uppercase font-serif">Arg Mercado</h4>
+                    </div>
+                    <p class="text-[11px] leading-relaxed max-w-xs">
+                        Catálogo de Grifería Disponible. Archivo digital de consulta técnica para visualización de modelos y especificaciones de alta gama.
+                    </p>
+                </div>
+
+                <!-- Col 2: Navigation -->
+                <div>
+                    <h4 class="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-6 ">Navegación</h4>
+                    <ul class="space-y-3 text-[10px] uppercase tracking-widest">
+                        <li><a href="#" class="hover:text-white transition-soft">Inicio</a></li>
+                        <li><a href="#catalogo" class="hover:text-white transition-soft">Grifería Disponible</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Social -->
+                <div>
+                    <h4 class="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-6 ">Redes</h4>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/arg.mercado/" target="_blank" class="w-10 h-10 rounded-full border border-slate-700 flex items-center justify-center hover:bg-white hover:border-white hover:text-slate-900 transition-soft text-slate-400 group/social">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/argcarnes/" target="_blank" class="w-10 h-10 rounded-full border border-slate-700 flex items-center justify-center hover:bg-white hover:border-white hover:text-slate-900 transition-soft text-slate-400 group/social">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.934 2 9.5 3.655 9.5 7v2.5H7v4h2.5V22h4.5v-8.5z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 4: Contact -->
+                <div>
+                    <h4 class="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-6 ">Consulta</h4>
+                    <ul class="space-y-2 text-[10px] uppercase tracking-widest">
+                        <li class="flex items-center gap-2 font-mono"><span class="material-symbols-outlined text-xs opacity-40">mail</span> info@argmercado.com</li>
+                        <li class="flex items-center gap-2 font-mono"><span class="material-symbols-outlined text-xs opacity-40">call</span> +54 92216424549</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-xs opacity-40">location_on</span> La Plata, Argentina</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- BINARAWEB CTA -->
+            <div class="mt-20 border-t border-slate-800/10 pt-10 text-center">
+                <p class="text-[11px] leading-relaxed opacity-90 max-w-2xl mx-auto italic">
+                    ¿Te gusta este catálogo? Si buscas una experiencia digital similar o una solución a medida para tu marca, este proyecto fue desarrollado por 
+                    <a href="http://www.binaraweb.com.ar" target="_blank" class="font-bold transition-soft hover:opacity-100 not-italic" style="color: #6c45f3;">BINARAWEB</a>. 
+                </p>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="mt-10 pt-8 border-t border-slate-800/30 flex flex-col md:flex-row justify-between items-center gap-4 text-[9px] uppercase tracking-[0.2em]  font-bold">
+                <span>&copy; 2026 Arg Mercado • Catálogo General</span>
+                <span class="flex items-center gap-2">
+                    Desarrollado por 
+                    <a href="http://www.binaraweb.com.ar" target="_blank" class="hover:opacity-100 transition-soft underline decoration-slate-700 underline-offset-4 text-[#6c45f3]">BINARAWEB</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+    <script src="./src/js/catalog.js"></script>
+    </body>
+</html>

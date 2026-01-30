@@ -1,0 +1,38 @@
+body { 
+    font-family: 'Inter', sans-serif; 
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+.font-serif { font-family: 'Playfair Display', serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Transitions */
+.transition-soft {
+    transition: all 0.2s ease-out;
+}
+
+/* Base Card Style */
+.product-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+}
+
+.product-card:hover {
+    border-color: #94a3b8;
+    box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Scroll handling */
+.btn-visible {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+}
+
+/* Touch feedback */
+@media (hover: none) {
+    .active-touch:active {
+        background-color: #000;
+        transform: scale(0.98);
+    }
+}
